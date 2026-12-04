@@ -1,0 +1,644 @@
+/* ==================== CSS VARIABLES & RESET ==================== */
+:root {
+  --bg-top: #09142c;
+  --bg-bottom: #0f2554;
+  --accent: #38bdf8;
+  --accent-warm: #fbbf24;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --card-hover: rgba(255, 255, 255, 0.13);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --shadow-soft: 0 20px 45px rgba(2, 6, 23, 0.45);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(145deg, var(--bg-top), var(--bg-bottom));
+  transition: background 0.6s ease;
+  overflow-x: hidden;
+  position: relative;
+  padding: 24px 18px 36px;
+}
+
+/* Dynamic Weather Themes controlled by JS via body class */
+body.theme-sunny {
+  --bg-top: #102a5c;
+  --bg-bottom: #1e4b8f;
+  --accent: #fbbf24;
+}
+
+body.theme-cloudy {
+  --bg-top: #182338;
+  --bg-bottom: #2c3e59;
+  --accent: #94a3b8;
+}
+
+body.theme-rainy {
+  --bg-top: #09192b;
+  --bg-bottom: #133854;
+  --accent: #38bdf8;
+}
+
+body.theme-storm {
+  --bg-top: #120f2b;
+  --bg-bottom: #281e52;
+  --accent: #a78bfa;
+}
+
+body.theme-clear-night {
+  --bg-top: #060f24;
+  --bg-bottom: #11244d;
+  --accent: #60a5fa;
+}
+
+/* ==================== BACKGROUND DECORATION ==================== */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-1 {
+  width: 360px;
+  height: 360px;
+  background: #2563eb;
+  top: -100px;
+  left: -90px;
+}
+
+.orb-2 {
+  width: 320px;
+  height: 320px;
+  background: #0ea5e9;
+  bottom: -100px;
+  right: -80px;
+}
+
+/* ==================== MAIN CONTAINER ==================== */
+.app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==================== NAVBAR & SEARCH ==================== */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--card-border);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.brand-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-title {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.search-bar {
+  flex: 1 1 320px;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 6px 6px 6px 16px;
+  backdrop-filter: blur(14px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+.search-icon {
+  font-size: 0.95rem;
+  margin-right: 10px;
+  opacity: 0.8;
+}
+
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.search-bar input::placeholder {
+  color: rgba(203, 213, 225, 0.7);
+}
+
+.search-bar button {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.search-bar button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.search-bar button:active {
+  transform: scale(0.97);
+}
+
+/* Unit Toggle */
+.unit-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.unit-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.unit-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* ==================== QUICK CITY PILLS ==================== */
+.quick-cities-section {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quick-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.quick-cities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.city-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.city-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.city-pill.active {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==================== ERROR BANNER ==================== */
+.error-banner {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.hidden {
+  display: none;
+}
+
+/* ==================== GLASS CARD BASE ==================== */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+/* ==================== TOP DASHBOARD GRID ==================== */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.top-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Hero Card */
+.hero-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.05)
+  );
+}
+
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.live-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.city-name {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.current-date {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.hero-icon {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  animation: floatIcon 4s ease-in-out infinite;
+}
+
+.hero-icon svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.3));
+}
+
+.hero-temp-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.temp-display {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.temp-value {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(3.6rem, 6vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.temp-unit {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 8px;
+  margin-left: 4px;
+}
+
+.condition-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.condition-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.condition-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 220px;
+}
+
+.hi-lo-pill {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.86rem;
+  width: fit-content;
+}
+
+.hi-lo-pill .divider {
+  opacity: 0.4;
+}
+
+/* ==================== METRICS CARDS GRID ==================== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.metric-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  background: var(--card-hover);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.metric-value {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.metric-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  transition: width 0.5s ease;
+}
+
+/* ==================== 5-DAY FORECAST CARDS ==================== */
+.forecast-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-header h3 {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.section-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.forecast-card {
+  padding: 20px 16px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  animation: fadeUp 0.45s ease both;
+}
+
+.forecast-card:hover {
+  transform: translateY(-6px);
+  background: var(--card-hover);
+  border-color: var(--accent);
+}
+
+.forecast-day {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.forecast-icon {
+  width: 52px;
+  height: 52px;
+}
+
+.forecast-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.forecast-condition {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.forecast-temps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.forecast-high {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.forecast-low {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+  margin-top: 8px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes floatIcon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 960px) {
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-bar {
+    order: 3;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+}
