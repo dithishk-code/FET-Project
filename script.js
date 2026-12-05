@@ -1,10 +1,3 @@
-// ============================================================
-// SkyCast — Weather Forecast Viewer
-// Mock weather data stored in a JavaScript array + DOM updates
-// ============================================================
-
-// 1. MOCK WEATHER DATA ARRAY
-// Each object represents one city's current weather and 5-day forecast.
 const weatherData = [
   {
     city: "Coimbatore",
@@ -208,11 +201,11 @@ const weatherData = [
   }
 ];
 
-// 2. APPLICATION STATE
+
 let currentCityData = weatherData[0]; // Default to Coimbatore on first load
 let currentUnit = "C"; // "C" for Celsius, "F" for Fahrenheit
 
-// 3. GRAB DOM ELEMENTS
+
 const searchForm = document.getElementById("search-form");
 const cityInput = document.getElementById("city-input");
 const quickCitiesContainer = document.getElementById("quick-cities");
@@ -243,14 +236,13 @@ const metricVisibilityEl = document.getElementById("metric-visibility");
 const metricPressureEl = document.getElementById("metric-pressure");
 const forecastCardsEl = document.getElementById("forecast-cards");
 
-// 4. HELPER FUNCTIONS
-// Convert Celsius to Fahrenheit if needed
+
 function formatTemp(tempC, includeSymbol = true) {
   const value = currentUnit === "C" ? tempC : Math.round((tempC * 9) / 5 + 32);
   return includeSymbol ? `${value}°${currentUnit}` : `${value}`;
 }
 
-// Format today's readable date
+
 function getFormattedDate() {
   const now = new Date();
   return now.toLocaleDateString("en-US", {
@@ -261,7 +253,6 @@ function getFormattedDate() {
   });
 }
 
-// Return clean inline SVG weather icons so everything works offline
 function getWeatherSvg(type) {
   const icons = {
     sunny: `
@@ -308,9 +299,7 @@ function getWeatherSvg(type) {
   return icons[type] || icons.sunny;
 }
 
-// 5. RENDER FUNCTIONS (DYNAMIC DOM MANIPULATION)
 
-// Render quick-select city pills from our weatherData array
 function renderQuickCities() {
   quickCitiesContainer.innerHTML = "";
 
@@ -335,12 +324,12 @@ function renderQuickCities() {
   });
 }
 
-// Render all weather details & 5-day forecast cards into the DOM
+
 function renderWeather(data) {
-  // Update background theme class
+
   document.body.className = `theme-${data.type}`;
 
-  // Update Hero Card
+  
   cityNameEl.textContent = `${data.city}, ${data.country}`;
   currentDateEl.textContent = getFormattedDate();
   heroIconEl.innerHTML = getWeatherSvg(data.type);
@@ -352,7 +341,7 @@ function renderWeather(data) {
   tempHighEl.textContent = formatTemp(data.highC);
   tempLowEl.textContent = formatTemp(data.lowC);
 
-  // Update Metric Cards
+ 
   metricFeelsLikeEl.textContent = formatTemp(data.feelsLikeC);
   metricHumidityEl.textContent = `${data.humidity}%`;
   humidityBarEl.style.width = `${data.humidity}%`;
@@ -363,7 +352,7 @@ function renderWeather(data) {
   metricVisibilityEl.textContent = `${data.visibilityKm} km`;
   metricPressureEl.textContent = `${data.pressureHpa} hPa`;
 
-  // Dynamically build the 5-Day Forecast CSS Cards
+  
   forecastCardsEl.innerHTML = "";
 
   data.forecast.forEach((dayItem, index) => {
@@ -384,7 +373,7 @@ function renderWeather(data) {
     forecastCardsEl.appendChild(card);
   });
 
-  // Refresh active pill highlight
+  
   renderQuickCities();
 }
 
@@ -397,9 +386,7 @@ function hideError() {
   errorBanner.classList.add("hidden");
 }
 
-// 6. EVENT LISTENERS
 
-// Search city inside the weatherData array
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const query = cityInput.value.trim().toLowerCase();
@@ -409,7 +396,7 @@ searchForm.addEventListener("submit", (event) => {
     return;
   }
 
-  // Exact match first, otherwise partial match (e.g., "delhi" -> "New Delhi")
+  
   const match =
     weatherData.find((item) => item.city.toLowerCase() === query) ||
     weatherData.find((item) => item.city.toLowerCase().includes(query));
@@ -427,7 +414,7 @@ searchForm.addEventListener("submit", (event) => {
   renderWeather(currentCityData);
 });
 
-// Toggle Celsius
+
 btnCelsius.addEventListener("click", () => {
   if (currentUnit === "C") return;
   currentUnit = "C";
@@ -436,7 +423,7 @@ btnCelsius.addEventListener("click", () => {
   renderWeather(currentCityData);
 });
 
-// Toggle Fahrenheit
+
 btnFahrenheit.addEventListener("click", () => {
   if (currentUnit === "F") return;
   currentUnit = "F";
@@ -445,5 +432,5 @@ btnFahrenheit.addEventListener("click", () => {
   renderWeather(currentCityData);
 });
 
-// 7. INITIAL RENDER WHEN PAGE LOADS
+
 renderWeather(currentCityData);
