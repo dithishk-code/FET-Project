@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SkyCast — Weather Forecast Viewer</title>
 
-  <!-- Modern clean font with system fallbacks if offline -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,12 +15,12 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="theme-clear-night">
-  <!-- Decorative glowing background orbs -->
+
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
 
   <div class="app-container">
-    <!-- ==================== TOP NAVBAR ==================== -->
+
     <header class="navbar">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
@@ -40,7 +39,6 @@
         </div>
       </div>
 
-      <!-- Search Form -->
       <form id="search-form" class="search-bar" autocomplete="off">
         <span class="search-icon" aria-hidden="true">🔍</span>
         <input
@@ -52,31 +50,24 @@
         <button type="submit" id="search-btn">Search</button>
       </form>
 
-      <!-- Temperature Unit Toggle (°C / °F) -->
       <div class="unit-toggle" role="group" aria-label="Temperature unit">
         <button type="button" id="btn-celsius" class="unit-btn active">°C</button>
         <button type="button" id="btn-fahrenheit" class="unit-btn">°F</button>
       </div>
     </header>
 
-    <!-- ==================== QUICK CITY PILLS ==================== -->
     <section class="quick-cities-section" aria-label="Quick city shortcuts">
       <span class="quick-label">Popular Cities:</span>
       <div id="quick-cities" class="quick-cities-list">
-        <!-- Buttons are generated dynamically by script.js -->
       </div>
     </section>
 
-    <!-- ==================== ERROR / STATUS BANNER ==================== -->
     <div id="error-banner" class="error-banner hidden" role="alert">
       <span id="error-message">City not found.</span>
     </div>
 
-    <!-- ==================== MAIN WEATHER DASHBOARD ==================== -->
     <main id="weather-dashboard" class="dashboard">
-      <!-- Top Row: Current Weather Hero Card + Weather Details Grid -->
       <section class="top-grid">
-        <!-- Hero Weather Card -->
         <article class="glass-card hero-card">
           <div class="hero-header">
             <div>
@@ -104,7 +95,6 @@
           </div>
         </article>
 
-        <!-- Weather Details Cards (6 CSS Metric Cards) -->
         <section class="metrics-grid" aria-label="Current weather metrics">
           <article class="glass-card metric-card">
             <div class="metric-header">
@@ -164,19 +154,16 @@
         </section>
       </section>
 
-      <!-- Bottom Row: 5-Day Forecast Cards -->
       <section class="forecast-section">
         <div class="section-header">
           <h3>5-Day Forecast</h3>
           <span class="section-hint">Click any city above or search to update</span>
         </div>
 
-        <!-- 5-Day cards are inserted here dynamically by JavaScript -->
         <div id="forecast-cards" class="forecast-grid"></div>
       </section>
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
       <p>
         <strong>SkyCast</strong> • Built for <strong>SHADOWCODE 2026 – Night Edition</strong> (SECE × GDG On Campus)
