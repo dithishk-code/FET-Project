@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast — Weather Forecast Viewer</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-clear-night">
+
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- ==================== TOP NAVBAR ==================== -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="15" cy="14" r="6" fill="#FBBF24" />
+            <path
+              d="M11 26H25C27.7614 26 30 23.7614 30 21C30 18.4239 28.0512 16.3037 25.5476 16.0308C24.8351 12.6001 21.7975 10 18.15 10C13.9803 10 10.6 13.3803 10.6 17.55C10.6 17.7819 10.6105 18.0114 10.6309 18.238C8.5877 18.8037 7.1 20.6766 7.1 22.9C7.1 25.568 9.232 26 11 26Z"
+              fill="white"
+              fill-opacity="0.92"
+            />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">SkyCast</h1>
+          <p class="brand-subtitle">Weather Forecast Viewer</p>
+        </div>
+      </div>
+
+      <!-- Search Form -->
+      <form id="search-form" class="search-bar" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Search city (e.g., Coimbatore, Chennai, Tokyo)..."
+          aria-label="Enter city name"
+        />
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+
+      <!-- Temperature Unit Toggle (°C / °F) -->
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button type="button" id="btn-celsius" class="unit-btn active">°C</button>
+        <button type="button" id="btn-fahrenheit" class="unit-btn">°F</button>
+      </div>
+    </header>
+
+    <!-- ==================== QUICK CITY PILLS ==================== -->
+    <section class="quick-cities-section" aria-label="Quick city shortcuts">
+      <span class="quick-label">Popular Cities:</span>
+      <div id="quick-cities" class="quick-cities-list">
+        <!-- Buttons are generated dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- ==================== ERROR / STATUS BANNER ==================== -->
+    <div id="error-banner" class="error-banner hidden" role="alert">
+      <span id="error-message">City not found.</span>
+    </div>
+
+    <!-- ==================== MAIN WEATHER DASHBOARD ==================== -->
+    <main id="weather-dashboard" class="dashboard">
+      <!-- Top Row: Current Weather Hero Card + Weather Details Grid -->
+      <section class="top-grid">
+        <!-- Hero Weather Card -->
+        <article class="glass-card hero-card">
+          <div class="hero-header">
+            <div>
+              <span class="live-badge">● Live Forecast</span>
+              <h2 id="city-name" class="city-name">--</h2>
+              <p id="current-date" class="current-date">--</p>
+            </div>
+            <div id="hero-icon" class="hero-icon" aria-hidden="true"></div>
+          </div>
+
+          <div class="hero-temp-row">
+            <div class="temp-display">
+              <span id="current-temp" class="temp-value">--</span>
+              <span id="temp-unit-label" class="temp-unit">°C</span>
+            </div>
+            <div class="condition-box">
+              <p id="weather-condition" class="condition-title">--</p>
+              <p id="weather-description" class="condition-desc">--</p>
+              <div class="hi-lo-pill">
+                <span>H: <strong id="temp-high">--</strong></span>
+                <span class="divider">|</span>
+                <span>L: <strong id="temp-low">--</strong></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Weather Details Cards (6 CSS Metric Cards) -->
+        <section class="metrics-grid" aria-label="Current weather metrics">
+          <article class="glass-card metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">🌡️</span>
+              <span class="metric-label">Feels Like</span>
+            </div>
+            <p id="metric-feels-like" class="metric-value">--</p>
+            <p class="metric-note">Apparent temperature</p>
+          </article>
+
+          <article class="glass-card metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">💧</span>
+              <span class="metric-label">Humidity</span>
+            </div>
+            <p id="metric-humidity" class="metric-value">--</p>
+            <div class="progress-track">
+              <div id="humidity-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </article>
+
+          <article class="glass-card metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">💨</span>
+              <span class="metric-label">Wind Speed</span>
+            </div>
+            <p id="metric-wind" class="metric-value">--</p>
+            <p id="metric-wind-dir" class="metric-note">Surface breeze</p>
+          </article>
+
+          <article class="glass-card metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">☀️</span>
+              <span class="metric-label">UV Index</span>
+            </div>
+            <p id="metric-uv" class="metric-value">--</p>
+            <p id="metric-uv-note" class="metric-note">--</p>
+          </article>
+
+          <article class="glass-card metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">👁️</span>
+              <span class="metric-label">Visibility</span>
+            </div>
+            <p id="metric-visibility" class="metric-value">--</p>
+            <p class="metric-note">Clear sight distance</p>
+          </article>
+
+          <article class="glass-card metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">🧭</span>
+              <span class="metric-label">Pressure</span>
+            </div>
+            <p id="metric-pressure" class="metric-value">--</p>
+            <p class="metric-note">Atmospheric level</p>
+          </article>
+        </section>
+      </section>
+
+      <!-- Bottom Row: 5-Day Forecast Cards -->
+      <section class="forecast-section">
+        <div class="section-header">
+          <h3>5-Day Forecast</h3>
+          <span class="section-hint">Click any city above or search to update</span>
+        </div>
+
+        <!-- 5-Day cards are inserted here dynamically by JavaScript -->
+        <div id="forecast-cards" class="forecast-grid"></div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <p>
+        <strong>SkyCast</strong> • Built for <strong>SHADOWCODE 2026 – Night Edition</strong> (SECE × GDG On Campus)
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
